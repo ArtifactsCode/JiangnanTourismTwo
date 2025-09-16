@@ -1,0 +1,1022 @@
+      
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>江南旅游攻略 - 探索诗意水乡</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- AOS - Animate On Scroll -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1a365d',      // 江南水乡的深蓝
+                        secondary: '#c9a227',    // 传统建筑的暖黄
+                        accent: '#8b5a2b',       // 木质结构的棕色
+                        light: '#f8f4e3',        // 米白色，如宣纸
+                        dark: '#3e2723',         // 深棕色，如墨色
+                        // 新增江南水乡配色
+                        water: '#8ecae6',        // 湖水蓝
+                        waterDark: '#219ebc',    // 深湖水蓝
+                        paper: '#f5f1e4',        // 宣纸色
+                        ink: '#2d3047',          // 墨色
+                        tile: '#b0c4b1',         // 青瓦色
+                        wood: '#a17c5c',         // 木色
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['"Noto Serif SC"', 'serif'],
+                        song: ['"Noto Serif SC"', 'serif'], // 宋体
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "url('https://p3-doubao-search-sign.byteimg.com/tos-cn-i-xv4ileqgde/91486c55059a4821ba38ee6f089f8727~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763096788&x-signature=jZQyE4GAg16XKpomG4NR6pwxpos%3D')",
+                        'paper-texture': "url('https://p26-doubao-search-sign.byteimg.com/labis/b12bcc373acf340df263ba7297b45313~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763099071&x-signature=VDzO8Cs5%2BuYhT77trRMyrHatTLo%3D')",
+                    },
+                    boxShadow: {
+                        'scroll': '0 2px 10px rgba(0, 0, 0, 0.1)',
+                        'card': '0 4px 15px rgba(0, 0, 0, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .text-shadow-sm {
+                text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            }
+            .bg-blur {
+                backdrop-filter: blur(8px);
+            }
+            .transition-transform {
+                transition-property: transform;
+                transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+                transition-duration: 300ms;
+            }
+            .hover-scale:hover {
+                transform: scale(1.03);
+            }
+            /* 新增江南水乡风格工具类 */
+            .border-paper {
+                border-image: url('https://p26-doubao-search-sign.byteimg.com/labis/b12bcc373acf340df263ba7297b45313~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763099071&x-signature=VDzO8Cs5%2BuYhT77trRMyrHatTLo%3D') 30 stretch;
+            }
+            .text-ink {
+                color: #2d3047;
+            }
+            .bg-water-pattern {
+                background-image: linear-gradient(120deg, rgba(142, 202, 230, 0.1) 0%, rgba(33, 158, 188, 0.05) 100%);
+            }
+            .scroll-decoration::before,
+            .scroll-decoration::after {
+                content: "";
+                display: block;
+                height: 30px;
+                background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%238ecae6" fill-opacity="0.1" d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,218.7C672,235,768,245,864,234.7C960,224,1056,192,1152,176C1248,160,1344,160,1392,160L1440,160L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"></path></svg>');
+                background-repeat: no-repeat;
+                background-size: 100% 30px;
+            }
+            .scroll-decoration::after {
+                transform: rotate(180deg);
+            }
+        }
+    </style>
+    
+    <style>
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f5f1e4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8ecae6;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #219ebc;
+        }
+        
+        /* 平滑滚动 */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* 加载动画 */
+        .loader {
+            border-top-color: #219ebc;
+            animation: spinner 1.5s linear infinite;
+        }
+        
+        @keyframes spinner {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* 卡片悬停效果 */
+        .card {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* 图片悬停放大效果 */
+        .img-hover-zoom {
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .img-hover-zoom::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.2) 100%);
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .img-hover-zoom:hover::before {
+            opacity: 1;
+        }
+        
+        .img-hover-zoom img {
+            transition: transform 0.5s ease;
+        }
+        
+        .img-hover-zoom:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* 新增江南水乡风格样式 */
+        .ink-splash {
+            position: relative;
+        }
+        
+        .ink-splash::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(142, 202, 230, 0.1) 0%, rgba(33, 158, 188, 0) 70%);
+            transform: translate(-50%, -50%);
+            z-index: -1;
+        }
+        
+        .chinese-border {
+            position: relative;
+            border: 1px solid rgba(176, 196, 177, 0.3);
+        }
+        
+        .chinese-border::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 1px solid rgba(176, 196, 177, 0.3);
+            pointer-events: none;
+        }
+        
+        .lotus-decoration {
+            position: relative;
+        }
+        
+        .lotus-decoration::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%238ecae6"><path d="M12,2C6.48,2,2,6.48,2,12c0,5.52,4.48,10,10,10s10-4.48,10-10C22,6.48,17.52,2,12,2z M12,20c-4.41,0-8-3.59-8-8 c0-4.41,3.59-8,8-8s8,3.59,8,8C20,16.41,16.41,20,12,20z"/><path d="M12,6c-3.31,0-6,2.69-6,6c0,3.31,2.69,6,6,6s6-2.69,6-6C18,8.69,15.31,6,12,6z M12,16c-2.21,0-4-1.79-4-4 c0-2.21,1.79-4,4-4s4,1.79,4,4C16,14.21,14.21,16,12,16z"/></svg>');
+            background-repeat: no-repeat;
+            background-size: contain;
+            opacity: 0.5;
+        }
+        
+        /* 水墨画效果 */
+        .ink-wash {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ink-wash::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://p26-doubao-search-sign.byteimg.com/labis/b12bcc373acf340df263ba7297b45313~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763099071&x-signature=VDzO8Cs5%2BuYhT77trRMyrHatTLo%3D');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.03;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="bg-paper font-sans ink-wash">
+    <!-- 页面加载动画 -->
+    <div id="loader" class="fixed inset-0 z-50 flex items-center justify-center bg-white">
+        <div class="loader w-16 h-16 border-4 border-water border-opacity-30 rounded-full"></div>
+    </div>
+
+    <!-- 导航栏 -->
+    <nav id="navbar" class="fixed w-full z-40 transition-all duration-300 bg-transparent bg-gradient-to-b from-transparent to-ink bg-opacity-20">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="text-2xl font-song font-bold text-white text-shadow">江南旅游攻略</a>
+            
+            <!-- 移动端菜单按钮 -->
+            <div class="md:hidden">
+                <button id="menu-toggle" class="text-white focus:outline-none">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- 桌面端导航菜单 -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="text-white hover:text-secondary transition-colors">首页</a>
+                <a href="#food" class="text-white hover:text-secondary transition-colors">特色美食</a>
+                <a href="#attractions" class="text-white hover:text-secondary transition-colors">热门景点</a>
+                <a href="#tips" class="text-white hover:text-secondary transition-colors">旅游贴士</a>
+                <a href="#about" class="text-white hover:text-secondary transition-colors">关于我们</a>
+            </div>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-primary bg-opacity-95 bg-blur">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-4">
+                <a href="#home" class="text-white hover:text-secondary transition-colors py-2">首页</a>
+                <a href="#food" class="text-white hover:text-secondary transition-colors py-2">特色美食</a>
+                <a href="#attractions" class="text-white hover:text-secondary transition-colors py-2">热门景点</a>
+                <a href="#tips" class="text-white hover:text-secondary transition-colors py-2">旅游贴士</a>
+                <a href="#about" class="text-white hover:text-secondary transition-colors py-2">关于我们</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首屏大图 -->
+    <section id="home" class="relative h-screen bg-hero-pattern bg-cover bg-center ink-wash">
+        <div class="absolute inset-0 bg-ink bg-opacity-30"></div>
+        <div class="container mx-auto px-4 h-full flex items-center relative z-10 ink-splash">
+            <div class="max-w-3xl" data-aos="fade-right" data-aos-duration="1000">
+                    <div class="chinese-border p-1 mb-8"></div>
+                <h1 class="text-4xl md:text-6xl font-song font-bold text-white mb-6 text-shadow">江南水乡</h1>
+                <p class="text-xl md:text-2xl text-white mb-8 text-shadow-sm">探索诗意江南，领略水乡风情</p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#food" class="bg-waterDark hover:bg-opacity-90 text-white font-bold py-3 px-6 rounded-lg transition-all shadow-md hover:shadow-lg transform hover:-translate-y-1 duration-300">
+                        <i class="fa fa-cutlery mr-2"></i>特色美食
+                    </a>
+                    <a href="#attractions" class="bg-white bg-opacity-20 hover:bg-opacity-30 text-white font-bold py-3 px-6 rounded-lg backdrop-blur-sm transition-all border border-white border-opacity-30 shadow-md hover:shadow-lg transform hover:-translate-y-1 duration-300">
+                        <i class="fa fa-map-marker mr-2"></i>热门景点
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 向下滚动指示 -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-white animate-bounce ink-splash">
+            <a href="#food" class="flex flex-col items-center">
+                <span class="mb-2">向下滚动</span>
+                <i class="fa fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 特色美食 -->
+    <section id="food" class="py-20 bg-paper relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-24 bg-gradient-to-b from-paper to-transparent z-10"></div>
+        <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-water opacity-10 rounded-full"></div>
+        <div class="absolute -top-10 -left-10 w-40 h-40 bg-water opacity-10 rounded-full"></div>
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 lotus-decoration" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-song font-bold text-ink mb-4">特色美食</h2>
+                <div class="w-24 h-1 bg-waterDark mx-auto"></div>
+                <p class="mt-6 text-gray-600 max-w-2xl mx-auto">江南美食以其鲜、甜、雅的特点闻名，每一道菜都承载着独特的文化意义，每一种味道都是一场人文之旅。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 ink-wash">
+                <!-- 美食1：小笼包 -->
+                <div class="card bg-white rounded-lg overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="100">
+                    <div class="img-hover-zoom h-48">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-xv4ileqgde/3b837a02d52349658c8f6368bcfe613c~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763096788&x-signature=iwpDBndn%2B9Pcrb3qrPXciXHhZ54%3D" alt="小笼包" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="absolute top-0 right-0 w-16 h-16 opacity-10">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#8ecae6">
+                                <path d="M12,2C6.48,2,2,6.48,2,12c0,5.52,4.48,10,10,10s10-4.48,10-10C22,6.48,17.52,2,12,2z M12,20c-4.41,0-8-3.59-8-8 c0-4.41,3.59-8,8-8s8,3.59,8,8C20,16.41,16.41,20,12,20z"/><path d="M12,6c-3.31,0-6,2.69-6,6c0,3.31,2.69,6,6,6s6-2.69,6-6C18,8.69,15.31,6,12,6z M12,16c-2.21,0-4-1.79-4-4 c0-2.21,1.79-4,4-4s4,1.79,4,4C16,14.21,14.21,16,12,16z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-song font-bold text-ink mb-2">小笼包</h3>
+                        <p class="text-gray-600 mb-4">江南早点中的尤物，以"皮薄、馅足、汤多"著称。刚出笼的小笼包褶子整齐，咬开一个小口，滚烫的汤汁先涌出来，甜鲜里带着一丝肉香。</p>
+                        <div class="flex items-center text-secondary">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <span class="ml-2 text-gray-600">5.0</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 美食2：生煎包 -->
+                <div class="card bg-white rounded-lg overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="200">
+                    <div class="img-hover-zoom h-48">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-xv4ileqgde/6db97a0e96f3422c99d584b5fc255901~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763096788&x-signature=3pZrZlydnR0vPdvFSjupnhuNbAE%3D" alt="生煎包" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="absolute top-0 right-0 w-16 h-16 opacity-10">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#8ecae6">
+                                <path d="M12,2C6.48,2,2,6.48,2,12c0,5.52,4.48,10,10,10s10-4.48,10-10C22,6.48,17.52,2,12,2z M12,20c-4.41,0-8-3.59-8-8 c0-4.41,3.59-8,8-8s8,3.59,8,8C20,16.41,16.41,20,12,20z"/><path d="M12,6c-3.31,0-6,2.69-6,6c0,3.31,2.69,6,6,6s6-2.69,6-6C18,8.69,15.31,6,12,6z M12,16c-2.21,0-4-1.79-4-4 c0-2.21,1.79-4,4-4s4,1.79,4,4C16,14.21,14.21,16,12,16z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-song font-bold text-ink mb-2">生煎包</h3>
+                        <p class="text-gray-600 mb-4">底部金黄酥脆，上部松软，咬一口满嘴汤汁，咸香可口。江南人早餐的最爱，搭配一碗豆浆或豆腐脑，完美开启一天。</p>
+                        <div class="flex items-center text-secondary">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star-half-o"></i>
+                            <span class="ml-2 text-gray-600">4.5</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 美食3：松鼠鳜鱼 -->
+                <div class="card bg-white rounded-lg overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="300">
+                    <div class="img-hover-zoom h-48 bg-gray-200 flex items-center justify-center">
+                        <i class="fa fa-cutlery text-5xl text-gray-400"></i>
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="absolute top-0 right-0 w-16 h-16 opacity-10">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#8ecae6">
+                                <path d="M12,2C6.48,2,2,6.48,2,12c0,5.52,4.48,10,10,10s10-4.48,10-10C22,6.48,17.52,2,12,2z M12,20c-4.41,0-8-3.59-8-8 c0-4.41,3.59-8,8-8s8,3.59,8,8C20,16.41,16.41,20,12,20z"/><path d="M12,6c-3.31,0-6,2.69-6,6c0,3.31,2.69,6,6,6s6-2.69,6-6C18,8.69,15.31,6,12,6z M12,16c-2.21,0-4-1.79-4-4 c0-2.21,1.79-4,4-4s4,1.79,4,4C16,14.21,14.21,16,12,16z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-song font-bold text-ink mb-2">松鼠鳜鱼</h3>
+                        <p class="text-gray-600 mb-4">苏州老字号得月楼的招牌菜之一。鱼身去骨改花刀，油炸后形似松鼠，再浇上酸甜的番茄汁，外酥里嫩，酸甜美味。</p>
+                        <div class="flex items-center text-secondary">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <span class="ml-2 text-gray-600">4.9</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 美食4：大煮干丝 -->
+                <div class="card bg-white rounded-lg overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="400">
+                    <div class="img-hover-zoom h-48 bg-gray-200 flex items-center justify-center">
+                        <i class="fa fa-cutlery text-5xl text-gray-400"></i>
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="absolute top-0 right-0 w-16 h-16 opacity-10">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#8ecae6">
+                                <path d="M12,2C6.48,2,2,6.48,2,12c0,5.52,4.48,10,10,10s10-4.48,10-10C22,6.48,17.52,2,12,2z M12,20c-4.41,0-8-3.59-8-8 c0-4.41,3.59-8,8-8s8,3.59,8,8C20,16.41,16.41,20,12,20z"/><path d="M12,6c-3.31,0-6,2.69-6,6c0,3.31,2.69,6,6,6s6-2.69,6-6C18,8.69,15.31,6,12,6z M12,16c-2.21,0-4-1.79-4-4 c0-2.21,1.79-4,4-4s4,1.79,4,4C16,14.21,14.21,16,12,16z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-song font-bold text-ink mb-2">大煮干丝</h3>
+                        <p class="text-gray-600 mb-4">淮扬菜的精品，将豆腐干切成均匀的细丝，搭配虾仁、鸡丝等食材，用高汤慢煮而成。口感鲜嫩，汤汁浓郁，体现了淮扬菜的精致。</p>
+                        <div class="flex items-center text-secondary">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star-o"></i>
+                            <span class="ml-2 text-gray-600">4.2</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 热门景点 -->
+    <section id="attractions" class="py-20 bg-paper relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-24 bg-gradient-to-b from-paper to-transparent z-10"></div>
+        <div class="absolute -bottom-20 -right-20 w-60 h-60 bg-water opacity-10 rounded-full"></div>
+        <div class="absolute -top-20 -left-20 w-60 h-60 bg-water opacity-10 rounded-full"></div>
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 lotus-decoration" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-song font-bold text-ink mb-4">热门景点</h2>
+                <div class="w-24 h-1 bg-waterDark mx-auto"></div>
+                <p class="mt-6 text-gray-600 max-w-2xl mx-auto">江南地区拥有众多著名的景点，从古典园林到水乡古镇，从自然风光到历史遗迹，每一处都值得细细品味。</p>
+            </div>
+            
+            <!-- 景点筛选 -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12" data-aos="fade-up">
+                <button class="attraction-filter active bg-primary text-white px-6 py-2 rounded-full hover:bg-opacity-90 transition-all" data-filter="all">全部</button>
+                <button class="attraction-filter bg-white text-primary px-6 py-2 rounded-full hover:bg-gray-100 transition-all" data-filter="garden">古典园林</button>
+                <button class="attraction-filter bg-white text-primary px-6 py-2 rounded-full hover:bg-gray-100 transition-all" data-filter="water">水乡古镇</button>
+                <button class="attraction-filter bg-white text-primary px-6 py-2 rounded-full hover:bg-gray-100 transition-all" data-filter="nature">自然风光</button>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 ink-wash">
+                <!-- 景点1：拙政园 -->
+                <div class="card bg-white rounded-lg overflow-hidden shadow-lg attraction-item" data-category="garden" data-aos="fade-up" data-aos-delay="100">
+                    <div class="img-hover-zoom h-56">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/tos-cn-i-qvj2lq49k0/48733f74eb584f8e8044ba69669f93e8~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763096788&x-signature=tS1UII%2F9ZwqOEEOx%2BR9LdwxdMy4%3D" alt="拙政园" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="absolute top-0 right-0 w-16 h-16 opacity-10">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#8ecae6">
+                                <path d="M12,2C6.48,2,2,6.48,2,12c0,5.52,4.48,10,10,10s10-4.48,10-10C22,6.48,17.52,2,12,2z M12,20c-4.41,0-8-3.59-8-8 c0-4.41,3.59-8,8-8s8,3.59,8,8C20,16.41,16.41,20,12,20z"/><path d="M12,6c-3.31,0-6,2.69-6,6c0,3.31,2.69,6,6,6s6-2.69,6-6C18,8.69,15.31,6,12,6z M12,16c-2.21,0-4-1.79-4-4 c0-2.21,1.79-4,4-4s4,1.79,4,4C16,14.21,14.21,16,12,16z"/></svg>
+                        </div>
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-song font-bold text-ink">拙政园</h3>
+                            <span class="bg-tile text-ink text-xs px-2 py-1 rounded-full">古典园林</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">苏州园林之首，中国四大名园之一。始建于明代，以水为中心，山水萦绕，厅榭精美，花木繁茂，充满诗情画意。</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center text-secondary">
+                                <i class="fa fa-map-marker mr-1"></i>
+                                <span class="text-gray-600">苏州</span>
+                            </div>
+                            <div class="flex items-center text-secondary">
+                                <i class="fa fa-star"></i>
+                                <span class="ml-1 text-gray-600">4.8</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 景点2：西湖 -->
+                <div class="card bg-white rounded-lg overflow-hidden shadow-lg attraction-item" data-category="nature" data-aos="fade-up" data-aos-delay="200">
+                    <div class="img-hover-zoom h-56">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/pgc-image/2346a2af3ad848bdb80bc90ca8ff29e7~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763096788&x-signature=SxYp8CsXN2XmnAg9AGniyegnlAc%3D" alt="西湖" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="absolute top-0 right-0 w-16 h-16 opacity-10">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#8ecae6">
+                                <path d="M12,2C6.48,2,2,6.48,2,12c0,5.52,4.48,10,10,10s10-4.48,10-10C22,6.48,17.52,2,12,2z M12,20c-4.41,0-8-3.59-8-8 c0-4.41,3.59-8,8-8s8,3.59,8,8C20,16.41,16.41,20,12,20z"/><path d="M12,6c-3.31,0-6,2.69-6,6c0,3.31,2.69,6,6,6s6-2.69,6-6C18,8.69,15.31,6,12,6z M12,16c-2.21,0-4-1.79-4-4 c0-2.21,1.79-4,4-4s4,1.79,4,4C16,14.21,14.21,16,12,16z"/></svg>
+                        </div>
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-song font-bold text-ink">西湖</h3>
+                            <span class="bg-water text-ink text-xs px-2 py-1 rounded-full">自然风光</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">杭州的标志性景点，以"淡妆浓抹总相宜"的山水风光闻名。西湖十景各具特色，四季景色各异，是江南自然风光的代表。</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center text-secondary">
+                                <i class="fa fa-map-marker mr-1"></i>
+                                <span class="text-gray-600">杭州</span>
+                            </div>
+                            <div class="flex items-center text-secondary">
+                                <i class="fa fa-star"></i>
+                                <span class="ml-1 text-gray-600">4.9</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 景点3：乌镇 -->
+                <div class="card bg-white rounded-lg overflow-hidden shadow-lg attraction-item" data-category="water" data-aos="fade-up" data-aos-delay="300">
+                    <div class="img-hover-zoom h-56">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/labis/458861e73d44e09eccbafc9868350df9~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763096788&x-signature=QP3u7Ta%2BJFR820BTGj7wOIGY4bo%3D" alt="乌镇" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="absolute top-0 right-0 w-16 h-16 opacity-10">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#8ecae6">
+                                <path d="M12,2C6.48,2,2,6.48,2,12c0,5.52,4.48,10,10,10s10-4.48,10-10C22,6.48,17.52,2,12,2z M12,20c-4.41,0-8-3.59-8-8 c0-4.41,3.59-8,8-8s8,3.59,8,8C20,16.41,16.41,20,12,20z"/><path d="M12,6c-3.31,0-6,2.69-6,6c0,3.31,2.69,6,6,6s6-2.69,6-6C18,8.69,15.31,6,12,6z M12,16c-2.21,0-4-1.79-4-4 c0-2.21,1.79-4,4-4s4,1.79,4,4C16,14.21,14.21,16,12,16z"/></svg>
+                        </div>
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-song font-bold text-ink">乌镇</h3>
+                            <span class="bg-waterDark text-white text-xs px-2 py-1 rounded-full">水乡古镇</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">江南六大古镇之一，具有六千余年悠久历史。完整地保存着原有晚清和民国时期水乡古镇的风貌和格局，以河成街，街桥相连。</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center text-secondary">
+                                <i class="fa fa-map-marker mr-1"></i>
+                                <span class="text-gray-600">嘉兴</span>
+                            </div>
+                            <div class="flex items-center text-secondary">
+                                <i class="fa fa-star"></i>
+                                <span class="ml-1 text-gray-600">4.7</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 景点4：周庄 -->
+                <div class="card bg-white rounded-lg overflow-hidden shadow-lg attraction-item" data-category="water" data-aos="fade-up" data-aos-delay="400">
+                    <div class="img-hover-zoom h-56">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/mosaic-legacy/434700028cc0f1a8c0af~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763096788&x-signature=COIPT6ba6S58OW%2FlF7cGINhArbw%3D" alt="周庄" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="absolute top-0 right-0 w-16 h-16 opacity-10">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#8ecae6">
+                                <path d="M12,2C6.48,2,2,6.48,2,12c0,5.52,4.48,10,10,10s10-4.48,10-10C22,6.48,17.52,2,12,2z M12,20c-4.41,0-8-3.59-8-8 c0-4.41,3.59-8,8-8s8,3.59,8,8C20,16.41,16.41,20,12,20z"/><path d="M12,6c-3.31,0-6,2.69-6,6c0,3.31,2.69,6,6,6s6-2.69,6-6C18,8.69,15.31,6,12,6z M12,16c-2.21,0-4-1.79-4-4 c0-2.21,1.79-4,4-4s4,1.79,4,4C16,14.21,14.21,16,12,16z"/></svg>
+                        </div>
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-song font-bold text-ink">周庄</h3>
+                            <span class="bg-waterDark text-white text-xs px-2 py-1 rounded-full">水乡古镇</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">有"中国第一水乡"之誉，是国家首批5A级景区。周庄始建于1086年，因邑人周迪功先生捐地修全福寺而得名。</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center text-secondary">
+                                <i class="fa fa-map-marker mr-1"></i>
+                                <span class="text-gray-600">苏州</span>
+                            </div>
+                            <div class="flex items-center text-secondary">
+                                <i class="fa fa-star"></i>
+                                <span class="ml-1 text-gray-600">4.6</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 景点5：留园 -->
+                <div class="card bg-white rounded-lg overflow-hidden shadow-lg attraction-item" data-category="garden" data-aos="fade-up" data-aos-delay="500">
+                    <div class="img-hover-zoom h-56 bg-gray-200 flex items-center justify-center">
+                        <i class="fa fa-tree text-5xl text-gray-400"></i>
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="absolute top-0 right-0 w-16 h-16 opacity-10">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#8ecae6">
+                                <path d="M12,2C6.48,2,2,6.48,2,12c0,5.52,4.48,10,10,10s10-4.48,10-10C22,6.48,17.52,2,12,2z M12,20c-4.41,0-8-3.59-8-8 c0-4.41,3.59-8,8-8s8,3.59,8,8C20,16.41,16.41,20,12,20z"/><path d="M12,6c-3.31,0-6,2.69-6,6c0,3.31,2.69,6,6,6s6-2.69,6-6C18,8.69,15.31,6,12,6z M12,16c-2.21,0-4-1.79-4-4 c0-2.21,1.79-4,4-4s4,1.79,4,4C16,14.21,14.21,16,12,16z"/></svg>
+                        </div>
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-song font-bold text-ink">留园</h3>
+                            <span class="bg-tile text-ink text-xs px-2 py-1 rounded-full">古典园林</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">苏州古典园林，始建于明代。以园内建筑布置精巧、奇石众多而知名，与苏州拙政园、北京颐和园、承德避暑山庄并称中国四大名园。</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center text-secondary">
+                                <i class="fa fa-map-marker mr-1"></i>
+                                <span class="text-gray-600">苏州</span>
+                            </div>
+                            <div class="flex items-center text-secondary">
+                                <i class="fa fa-star"></i>
+                                <span class="ml-1 text-gray-600">4.7</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 景点6：中山陵 -->
+                <div class="card bg-white rounded-lg overflow-hidden shadow-lg attraction-item" data-category="nature" data-aos="fade-up" data-aos-delay="600">
+                    <div class="img-hover-zoom h-56 bg-gray-200 flex items-center justify-center">
+                        <i class="fa fa-university text-5xl text-gray-400"></i>
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="absolute top-0 right-0 w-16 h-16 opacity-10">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#8ecae6">
+                                <path d="M12,2C6.48,2,2,6.48,2,12c0,5.52,4.48,10,10,10s10-4.48,10-10C22,6.48,17.52,2,12,2z M12,20c-4.41,0-8-3.59-8-8 c0-4.41,3.59-8,8-8s8,3.59,8,8C20,16.41,16.41,20,12,20z"/><path d="M12,6c-3.31,0-6,2.69-6,6c0,3.31,2.69,6,6,6s6-2.69,6-6C18,8.69,15.31,6,12,6z M12,16c-2.21,0-4-1.79-4-4 c0-2.21,1.79-4,4-4s4,1.79,4,4C16,14.21,14.21,16,12,16z"/></svg>
+                        </div>
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-song font-bold text-ink">中山陵</h3>
+                            <span class="bg-water text-ink text-xs px-2 py-1 rounded-full">自然风光</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">位于南京市玄武区紫金山南麓钟山风景区内，是中国近代伟大的民主革命先行者孙中山先生的陵寝及其附属纪念建筑群。</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center text-secondary">
+                                <i class="fa fa-map-marker mr-1"></i>
+                                <span class="text-gray-600">南京</span>
+                            </div>
+                            <div class="flex items-center text-secondary">
+                                <i class="fa fa-star"></i>
+                                <span class="ml-1 text-gray-600">4.5</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 旅游小贴士 -->
+    <section id="tips" class="py-20 bg-paper relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-24 bg-gradient-to-b from-paper to-transparent z-10"></div>
+        <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-water opacity-10 rounded-full"></div>
+        <div class="absolute -top-10 -left-10 w-40 h-40 bg-water opacity-10 rounded-full"></div>
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 lotus-decoration" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-song font-bold text-ink mb-4">旅游小贴士</h2>
+                <div class="w-24 h-1 bg-waterDark mx-auto"></div>
+                <p class="mt-6 text-gray-600 max-w-2xl mx-auto">江南地区旅游资源丰富，了解一些实用的小贴士，能让您的旅程更加顺畅愉快。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 ink-wash">
+                <!-- 小贴士1：最佳旅游时间 -->
+                <div class="card bg-white rounded-lg p-6 shadow-lg" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-water bg-opacity-10 rounded-full flex items-center justify-center mb-6 border border-water border-opacity-20">
+                        <i class="fa fa-calendar text-2xl text-waterDark"></i>
+                    </div>
+                    <h3 class="text-xl font-song font-bold text-ink mb-4">最佳旅游时间</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span><strong>春季（3-5月）</strong>：春暖花开，樱花、桃花盛开，气候宜人。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span><strong>秋季（9-11月）</strong>：秋高气爽，枫叶红、银杏黄，景色迷人。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-times-circle text-red-500 mt-1 mr-2"></i>
+                            <span><strong>夏季（6-8月）</strong>：高温多雨，注意防暑降温。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-times-circle text-red-500 mt-1 mr-2"></i>
+                            <span><strong>冬季（12-2月）</strong>：寒冷干燥，部分景点可能关闭。</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- 小贴士2：交通指南 -->
+                <div class="card bg-white rounded-lg p-6 shadow-lg" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-water bg-opacity-10 rounded-full flex items-center justify-center mb-6 border border-water border-opacity-20">
+                        <i class="fa fa-bus text-2xl text-waterDark"></i>
+                    </div>
+                    <h3 class="text-xl font-song font-bold text-ink mb-4">交通指南</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fa fa-train text-blue-500 mt-1 mr-2"></i>
+                            <span><strong>高铁</strong>：江南各城市间高铁便捷，上海、南京、杭州为主要枢纽。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-ship text-blue-500 mt-1 mr-2"></i>
+                            <span><strong>水运</strong>：水乡古镇内可乘坐摇橹船，体验水乡风情。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-bicycle text-blue-500 mt-1 mr-2"></i>
+                            <span><strong>自行车</strong>：西湖、太湖等景区适合骑行游览。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-taxi text-blue-500 mt-1 mr-2"></i>
+                            <span><strong>出租车</strong>：城市内出租车方便，但在旅游旺季可能需要排队。</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- 小贴士3：住宿建议 -->
+                <div class="card bg-white rounded-lg p-6 shadow-lg" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-water bg-opacity-10 rounded-full flex items-center justify-center mb-6 border border-water border-opacity-20">
+                        <i class="fa fa-bed text-2xl text-waterDark"></i>
+                    </div>
+                    <h3 class="text-xl font-song font-bold text-ink mb-4">住宿建议</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fa fa-home text-yellow-500 mt-1 mr-2"></i>
+                            <span><strong>古镇民宿</strong>：乌镇、周庄等古镇内有特色民宿，体验水乡生活。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-hotel text-yellow-500 mt-1 mr-2"></i>
+                            <span><strong>景区酒店</strong>：西湖、太湖等景区周边有高档酒店，风景优美。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker text-yellow-500 mt-1 mr-2"></i>
+                            <span><strong>市区住宿</strong>：交通便利，购物餐饮方便，适合城市观光。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-clock-o text-yellow-500 mt-1 mr-2"></i>
+                            <span><strong>提前预订</strong>：旅游旺季（节假日、周末）需提前预订住宿。</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- 小贴士4：美食推荐 -->
+                <div class="card bg-white rounded-lg p-6 shadow-lg" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-16 h-16 bg-water bg-opacity-10 rounded-full flex items-center justify-center mb-6 border border-water border-opacity-20">
+                        <i class="fa fa-cutlery text-2xl text-waterDark"></i>
+                    </div>
+                    <h3 class="text-xl font-song font-bold text-ink mb-4">美食推荐</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fa fa-star text-yellow-500 mt-1 mr-2"></i>
+                            <span><strong>苏州</strong>：松鼠鳜鱼、生煎包、苏式汤面</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-star text-yellow-500 mt-1 mr-2"></i>
+                            <span><strong>杭州</strong>：西湖醋鱼、龙井虾仁、片儿川</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-star text-yellow-500 mt-1 mr-2"></i>
+                            <span><strong>南京</strong>：鸭血粉丝汤、盐水鸭、南京小笼包</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-star text-yellow-500 mt-1 mr-2"></i>
+                            <span><strong>无锡</strong>：无锡酱排骨、无锡小笼包、太湖三白</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- 小贴士5：购物指南 -->
+                <div class="card bg-white rounded-lg p-6 shadow-lg" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-16 h-16 bg-water bg-opacity-10 rounded-full flex items-center justify-center mb-6 border border-water border-opacity-20">
+                        <i class="fa fa-shopping-bag text-2xl text-waterDark"></i>
+                    </div>
+                    <h3 class="text-xl font-song font-bold text-ink mb-4">购物指南</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fa fa-gift text-purple-500 mt-1 mr-2"></i>
+                            <span><strong>丝绸</strong>：苏州、杭州的丝绸制品闻名遐迩。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-gift text-purple-500 mt-1 mr-2"></i>
+                            <span><strong>茶叶</strong>：西湖龙井、碧螺春等名茶值得购买。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-gift text-purple-500 mt-1 mr-2"></i>
+                            <span><strong>工艺品</strong>：苏州园林模型、无锡泥人等特色工艺品。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-exclamation-triangle text-purple-500 mt-1 mr-2"></i>
+                            <span><strong>注意事项</strong>：景区购物需谨慎，认准老字号品牌。</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- 小贴士6：文化礼仪 -->
+                <div class="card bg-white rounded-lg p-6 shadow-lg" data-aos="fade-up" data-aos-delay="600">
+                    <div class="w-16 h-16 bg-water bg-opacity-10 rounded-full flex items-center justify-center mb-6 border border-water border-opacity-20">
+                        <i class="fa fa-handshake-o text-2xl text-waterDark"></i>
+                    </div>
+                    <h3 class="text-xl font-song font-bold text-ink mb-4">文化礼仪</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-green-500 mt-1 mr-2"></i>
+                            <span><strong>尊重习俗</strong>：尊重当地风俗习惯和文化传统。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-green-500 mt-1 mr-2"></i>
+                            <span><strong>安静参观</strong>：参观园林、寺庙等场所时保持安静。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-green-500 mt-1 mr-2"></i>
+                            <span><strong>文明拍照</strong>：遵守景区规定，不随意触摸文物。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check text-green-500 mt-1 mr-2"></i>
+                            <span><strong>环保意识</strong>：不乱扔垃圾，保护景区环境。</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我们 -->
+    <section id="about" class="py-20 bg-paper relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-24 bg-gradient-to-b from-paper to-transparent z-10"></div>
+        <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-water opacity-10 rounded-full"></div>
+        <div class="absolute -top-10 -left-10 w-40 h-40 bg-water opacity-10 rounded-full"></div>
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 lotus-decoration" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-song font-bold text-ink mb-4">关于我们</h2>
+                <div class="w-24 h-1 bg-waterDark mx-auto"></div>
+                <p class="mt-6 text-gray-600 max-w-2xl mx-auto">我们致力于为您提供最全面、最实用的江南旅游攻略，让您的江南之旅更加丰富多彩。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center ink-wash">
+                <div data-aos="fade-right">
+                    <h3 class="text-2xl font-song font-bold text-ink mb-6">探索江南，发现美好</h3>
+                    <p class="text-gray-600 mb-6">江南地区以其独特的水乡风光、丰富的历史文化和美味的特色美食吸引着无数游客。我们的攻略汇集了江南各地的精华景点、美食推荐和实用贴士，帮助您规划一次完美的江南之旅。</p>
+                    <p class="text-gray-600 mb-6">无论您是喜欢自然风光还是历史文化，追求美食体验还是休闲度假，江南都能满足您的需求。从苏州的古典园林到杭州的西湖美景，从乌镇的水乡风情到南京的历史遗迹，每一处都值得您细细品味。</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-primary hover:text-secondary transition-colors">
+                            <i class="fa fa-weixin text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-primary hover:text-secondary transition-colors">
+                            <i class="fa fa-weibo text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-primary hover:text-secondary transition-colors">
+                            <i class="fa fa-instagram text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-primary hover:text-secondary transition-colors">
+                            <i class="fa fa-youtube-play text-2xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4" data-aos="fade-left">
+                    <div class="img-hover-zoom rounded-lg overflow-hidden">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-xv4ileqgde/91486c55059a4821ba38ee6f089f8727~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763096788&x-signature=jZQyE4GAg16XKpomG4NR6pwxpos%3D" alt="江南水乡" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="img-hover-zoom rounded-lg overflow-hidden">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/pgc-image/2346a2af3ad848bdb80bc90ca8ff29e7~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763096788&x-signature=SxYp8CsXN2XmnAg9AGniyegnlAc%3D" alt="江南风景" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="img-hover-zoom rounded-lg overflow-hidden">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/tos-cn-i-qvj2lq49k0/48733f74eb584f8e8044ba69669f93e8~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763096788&x-signature=tS1UII%2F9ZwqOEEOx%2BR9LdwxdMy4%3D" alt="江南园林" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="img-hover-zoom rounded-lg overflow-hidden">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/labis/458861e73d44e09eccbafc9868350df9~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1763096788&x-signature=QP3u7Ta%2BJFR820BTGj7wOIGY4bo%3D" alt="江南古镇" class="w-full h-48 object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-ink text-white py-12 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-24 bg-gradient-to-b from-transparent to-ink z-10"></div>
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 ink-wash">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">江南旅游攻略</h3>
+                    <p class="text-gray-300 mb-4">探索诗意江南，领略水乡风情</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-white hover:text-secondary transition-colors">
+                            <i class="fa fa-weixin"></i>
+                        </a>
+                        <a href="#" class="text-white hover:text-secondary transition-colors">
+                            <i class="fa fa-weibo"></i>
+                        </a>
+                        <a href="#" class="text-white hover:text-secondary transition-colors">
+                            <i class="fa fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-white hover:text-secondary transition-colors">
+                            <i class="fa fa-youtube-play"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">快速链接</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-300 hover:text-white transition-colors">首页</a></li>
+                        <li><a href="#food" class="text-gray-300 hover:text-white transition-colors">特色美食</a></li>
+                        <li><a href="#attractions" class="text-gray-300 hover:text-white transition-colors">热门景点</a></li>
+                        <li><a href="#tips" class="text-gray-300 hover:text-white transition-colors">旅游贴士</a></li>
+                        <li><a href="#about" class="text-gray-300 hover:text-white transition-colors">关于我们</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">热门目的地</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">苏州</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">杭州</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">南京</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">乌镇</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">周庄</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">联系我们</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fa fa-envelope-o mt-1 mr-2"></i>
+                            <span>info@jiangnan-travel.com</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-phone mt-1 mr-2"></i>
+                            <span>+86 123 4567 8910</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker mt-1 mr-2"></i>
+                            <span>上海市浦东新区张江高科技园区</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-600 mt-8 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2025 江南旅游攻略. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-waterDark text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300 z-50 hover:bg-opacity-90 transform hover:-translate-y-1 duration-300">
+        <i class="fa fa-chevron-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // 初始化AOS动画库
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true
+            });
+            
+            // 页面加载完成后隐藏加载动画
+            setTimeout(function() {
+                document.getElementById('loader').style.opacity = '0';
+                setTimeout(function() {
+                    document.getElementById('loader').style.display = 'none';
+                }, 500);
+            }, 1000);
+            
+            // 导航栏滚动效果
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('bg-primary', 'shadow-md');
+                    navbar.classList.remove('bg-transparent');
+                } else {
+                    navbar.classList.remove('bg-primary', 'shadow-md');
+                    navbar.classList.add('bg-transparent');
+                }
+            });
+            
+            // 移动端菜单切换
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            menuToggle.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // 景点筛选功能
+            const filterButtons = document.querySelectorAll('.attraction-filter');
+            const attractionItems = document.querySelectorAll('.attraction-item');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // 移除所有按钮的active类
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('active', 'bg-primary', 'text-white');
+                        btn.classList.add('bg-white', 'text-primary');
+                    });
+                    
+                    // 添加当前按钮的active类
+                    this.classList.add('active', 'bg-primary', 'text-white');
+                    this.classList.remove('bg-white', 'text-primary');
+                    
+                    const filter = this.getAttribute('data-filter');
+                    
+                    // 筛选景点
+                    attractionItems.forEach(item => {
+                        if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // 返回顶部按钮
+            const backToTopButton = document.getElementById('back-to-top');
+            
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 300) {
+                    backToTopButton.classList.remove('opacity-0', 'invisible');
+                    backToTopButton.classList.add('opacity-100', 'visible');
+                } else {
+                    backToTopButton.classList.add('opacity-0', 'invisible');
+                    backToTopButton.classList.remove('opacity-100', 'visible');
+                }
+            });
+            
+            backToTopButton.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // 平滑滚动到锚点
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        // 关闭移动端菜单
+                        mobileMenu.classList.add('hidden');
+                        
+                        // 滚动到目标位置
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
+    
